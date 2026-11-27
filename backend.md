@@ -22,11 +22,10 @@ Alih-alih merubah konfigurasi di kode program, Anda dapat melakukan kustomisasi 
 - Pengaturan Media Sosial (Instagram, YouTube) dan *Meta Tag SEO* otomatis.
 
 ![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-2026-06-16-17_55_34.png)
-![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png)
-![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png)
-![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png)
-![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png)
-![Pengaturan Web](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png)
+![Pengaturan Kontak](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png)
+![Pengaturan Tampilan](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png)
+![Pengaturan SEO](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png)
+![Pengaturan PPDB](Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png)
 
 ---
 
@@ -115,10 +114,11 @@ Fitur paling *powerful* dari CMS ini! Fitur pembuat Database Mandiri tanpa *Codi
 
 ---
 
-## 11. Modul Security & Audit
-Kunci pengaman sistem bagi Super Administrator.
-- **RBAC (Pengguna)**: Buat akun *login* baru untuk staf Anda dan tentukan batasannya (Admin penuh atau hanya Editor artikel).
-- **Log Aktivitas (Audit Trail)**: CCTV aktivitas digital. Mencatat 100% pergerakan data. *“Siapa yang menghapus pengumuman libur jam 7 malam tadi?”* — Semuanya tercatat permanen di halaman ini beserta IP dan identitas peretas internal/eksternal.
+## 11. Modul Security, PPDB & Audit
+Kunci pengaman sistem dan manajemen penerimaan siswa bagi Administrator.
+- **Manajemen PPDB**: Dasbor ringkasan pendaftar, pengaturan jadwal & dokumen wajib, kustomisasi *form field* dinamis, verifikasi status pendaftar & dokumen, *bulk action*, serta ekspor data.
+- **RBAC (Pengguna)**: Buat akun *login* baru untuk staf Anda dan tentukan batasannya (`super_admin`, `admin`, `editor`, `operator`).
+- **Log Aktivitas (Audit Trail)**: Mencatat setiap perubahan data (tambah, ubah, hapus) melalui `spatie/laravel-activitylog` untuk transparansi operasional.
 
 ![Audit Log](Img/Backend/screencapture-127-0-0-1-8000-admin-users-2026-06-16-17_55_20.png)
 

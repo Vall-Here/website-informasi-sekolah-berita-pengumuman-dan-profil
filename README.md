@@ -1,9 +1,9 @@
 
 <div align="center">
-  <h1>🌟 CMS Sekolah Modern 🌟</h1>
-  <p><strong>Platform Manajemen Sekolah Terpadu dengan Desain Ultra-Premium & Fitur No-Code Builder</strong></p>
+  <h1>CMS Sekolah Pro</h1>
+  <p><strong>Platform Manajemen Sekolah Terpadu dengan Desain Modern & Fitur No-Code Builder</strong></p>
   
-  [![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+  [![Laravel](https://img.shields.io/badge/Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
   [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
   [![AlpineJS](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=white)](https://alpinejs.dev)
   [![Livewire](https://img.shields.io/badge/Livewire-4E56A6?style=for-the-badge&logo=livewire&logoColor=white)](https://laravel-livewire.com)
@@ -68,14 +68,15 @@ Antarmuka manajemen didesain dengan konsep elegan dan responsif. Memiliki panel 
 - Pemantauan metrik unduhan (Berapa kali diunduh oleh pengunjung).
 - Fitur pencarian dokumen yang *seamless*.
 
-### 8. 🎓 Penerimaan Peserta Didik Baru (PPDB Module)
-- Konfigurasi status PPDB (Buka / Tutup) secara instan.
-- Link pendaftaran dinamis yang dikendalikan penuh oleh Admin.
+### 8. Penerimaan Peserta Didik Baru (PPDB Online)
+- Konfigurasi status PPDB (Buka / Tutup) dan tanggal pendaftaran secara instan.
+- Formulir pendaftaran lengkap beserta dukungan *Custom Fields* dinamis.
+- Pelacakan status pendaftaran, unggah ulang dokumen, dan cetak bukti pendaftaran PDF.
 
-### 9. 🛡️ Role-Based Access Control (RBAC) & Keamanan Tingkat Lanjut
-- **Super Admin**: Akses seluruh konfigurasi global.
-- **Admin**: Akses manajemen modul utama.
-- **Editor**: Spesialis mengelola konten publikasi (Berita, Galeri, Agenda).
+### 9. Role-Based Access Control (RBAC) & Keamanan Tingkat Lanjut
+- **Super Admin & Admin**: Akses penuh konfigurasi global, PPDB, pengguna, log aktivitas, dan Custom Pods.
+- **Editor**: Spesialis mengelola konten publikasi (Berita, Galeri, Agenda, Pengumuman, Staf, Fasilitas).
+- **Lisensi Domain & Anti-Scraping**: Verifikasi domain berbasis HMAC-SHA256 serta proteksi header keamanan dan anti-cloning.
 
 ---
 
@@ -101,4 +102,4 @@ Pilih lisensi atau paket infrastruktur yang paling relevan dengan kapasitas seko
 
 ---
 
-*CMS Sekolah Pro dibangun dengan teknologi Laravel 11, Tailwind CSS, dan infrastruktur terkini. Menghadirkan kualitas enterprise untuk dunia pendidikan.*
+*CMS Sekolah Pro dibangun dengan teknologi Laravel 12, Tailwind CSS, Alpine.js, dan Livewire. Menghadirkan kualitas enterprise untuk dunia pendidikan.*

@@ -86,27 +86,25 @@ Ajang pameran kegiatan luar ruang dan medali yang diraih siswa.
 ---
 
 ## 8. Menu Agenda & Kegiatan
-Kalender kegiatan yang terintegrasi dengan Google Calendar.
-- **Tampilan Kalender**: Menampilkan kegiatan yang akan datang dengan warna berbeda untuk jenis kegiatan (misal: Merah untuk Ujian, Biru untuk Ekstrakurikuler).
-- **Detail Kegiatan**: Setiap kegiatan dapat diklik untuk melihat detail seperti deskripsi, lokasi, dan waktu.
-![Menu Agenda](Img/frontend/)
+Kalender dan daftar kegiatan sekolah yang terstruktur.
+- **Daftar Agenda**: Menampilkan kegiatan yang akan datang lengkap dengan tanggal mulai, tanggal selesai, dan lokasi.
+- **Detail Kegiatan**: Setiap kegiatan dapat diklik untuk melihat deskripsi lengkap, lokasi, dan waktu pelaksanaan.
 
 ---
 
 
 ## 9. Menu Akademik (Dokumen Unduhan)
 Pusat informasi administratif untuk siswa aktif maupun orang tua.
-- **Pusat Unduhan Materi**: Direktori arsip bagi wali murid untuk mengunduh Dokumen Resmi, Kalender Akademik PDF, atau Modul Ajar.
-- **Pusat Unduhan Materi**: Direktori arsip bagi wali murid untuk mengunduh Dokumen Resmi, Kalender Akademik PDF, atau Modul Ajar.
+- **Pusat Unduhan Materi**: Direktori arsip bagi wali murid untuk mengunduh Dokumen Resmi, Kalender Akademik PDF, atau Modul Ajar dengan pelacakan jumlah unduhan.
 
 ![Menu Akademik](Img/frontend/screencapture-127-0-0-1-8000-unduhan-2026-06-16-17_48_45.png)
 
 ---
 
 
-## 9. Menu Galeri (Dokumentasi Visual)
+## 10. Menu Galeri (Dokumentasi Visual)
 Album digital terpadu untuk acara-acara khusus.
-- **Susunan Masonry**: Foto-foto disusun ala Pinterest yang memaksimalkan ruang layar.
+- **Susunan Masonry**: Foto-foto disusun rapi yang memaksimalkan ruang layar.
 - Mengelompokkan foto berdasarkan nama acara (misal: "Kunjungan Industri 2026", "Lomba 17 Agustus").
 
 ![Menu Galeri](Img/frontend/screencapture-127-0-0-1-8000-galeri-2026-06-16-17_47_29.png)
@@ -114,9 +112,9 @@ Album digital terpadu untuk acara-acara khusus.
 
 ---
 
-## 9. Fitur Khusus PPDB (Penerimaan Siswa Baru)
-Tombol *Call-to-Action* besar berwarna mencolok (*highlight*) khusus untuk menyambut musim pendaftaran.
-- **Pintasan Cepat**: Jika tombol PPDB diklik, orang tua langsung diarahkan ke laman panduan pendaftaran, brosur unduhan, dan pranala formulir daring.
+## 11. Fitur Khusus PPDB (Penerimaan Siswa Baru)
+Portal pendaftaran siswa baru terintegrasi untuk menyambut musim penerimaan peserta didik.
+- **Pendaftaran Online & Pelacakan**: Calon siswa dapat mengisi formulir pendaftaran dinamis, mengunggah berkas persyaratan, melacak status verifikasi, hingga mencetak kartu bukti pendaftaran PDF.
 
 ![Menu PPDB](Img/frontend/screencapture-127-0-0-1-8000-ppdb-2026-06-16-17_50_00.png)
 

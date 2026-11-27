@@ -4,601 +4,869 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS Sekolah Pro - Platform Manajemen Sekolah Terpadu</title>
-    <meta name="description" content="Platform Manajemen Sekolah Terpadu dengan Desain Ultra-Premium & Fitur No-Code Builder. Dibangun dengan Laravel & Tailwind CSS.">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Platform Manajemen Sekolah Terpadu dengan Desain Modern, Custom Pods No-Code Builder, PPDB Online, dan Keamanan Lisensi Domain. Dibangun dengan Laravel 12 & Tailwind CSS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0ea5e9; /* Sky 500 */
-            --primary-hover: #0284c7; /* Sky 600 */
-            --secondary: #10b981; /* Emerald 500 */
-            --bg-color: #f8fafc; /* Slate 50 */
-            --text-main: #0f172a; /* Slate 900 */
-            --text-muted: #64748b; /* Slate 500 */
-            --card-bg: #ffffff;
-            --border-color: #e2e8f0; /* Slate 200 */
+            --primary: #0284c7;
+            --primary-strong: #0369a1;
+            --primary-soft: #e0f2fe;
+            --secondary: #059669;
+            --secondary-soft: #ecfdf5;
+            --bg-color: #f8fafc;
+            --surface: #ffffff;
+            --surface-dark: #0f172a;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --border-color: #e2e8f0;
+            --radius-lg: 1.25rem;
+            --radius-xl: 1.5rem;
+            --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 12px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5.5rem;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
+            line-height: 1.65;
+            font-size: 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-inline-size: 100%;
+        }
+
+        /* Accessibility Utilities */
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            inline-size: 1px !important;
+            block-size: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .skip-link:focus-visible {
+            position: fixed;
+            inset-block-start: 1rem;
+            inset-inline-start: 1rem;
+            z-index: 1000;
+            padding: 0.75rem 1.25rem;
+            background: var(--surface-dark);
+            color: #ffffff;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        :where(a:any-link, button, summary, [tabindex]):focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* Popover polyfill baseline visibility guard */
+        @supports not selector(:popover-open) {
+            [popover]:not(.\:popover-open) {
+                display: none;
+            }
+        }
+
+        /* Layout Container */
+        .container {
+            inline-size: min(100% - 2rem, 78rem);
+            margin-inline: auto;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                inline-size: min(100% - 4rem, 78rem);
+            }
+        }
+
+        /* Site Header & Intrinsic Responsive Navbar */
+        .site-header {
+            position: fixed;
+            inset-block-start: 0;
+            inset-inline: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-block-end: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .site-header.is-measuring * {
+            transition: none !important;
+        }
+
+        .header-inner {
+            inline-size: min(100% - 2rem, 78rem);
+            margin-inline: auto;
+            min-block-size: 4.5rem;
+            display: flex;
+            align-items: safe center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .header-inner {
+                inline-size: min(100% - 4rem, 78rem);
+            }
+        }
+
+        .header-inner > * {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .site-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            min-block-size: 44px;
+        }
+
+        .logo-mark {
+            inline-size: 2.25rem;
+            block-size: 2.25rem;
+            border-radius: 0.65rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-button {
+            anchor-name: --menu-button;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-block-size: 44px;
+            min-inline-size: 44px;
+            padding-inline: 0.9rem;
+            padding-block: 0.5rem;
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-button:hover {
+            background: var(--bg-color);
+            border-color: var(--primary);
+        }
+
+        .menu-button svg {
+            inline-size: 1.25rem;
+            block-size: 1.25rem;
+        }
+
+        .site-menu {
+            position: fixed;
+            inset: auto;
+            inset-block-start: 4.75rem;
+            inset-block-start: anchor(--menu-button bottom);
+            inset-inline-end: 1rem;
+            inline-size: min(80dvw, 20rem);
+            max-inline-size: calc(100dvw - 2rem);
+            block-size: fit-content;
+            max-block-size: calc(100dvh - 6rem);
+            margin-block-start: 0.5rem;
+            padding: 0.75rem;
+            list-style: none;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            overflow: auto;
+        }
+
+        .site-menu:is(:popover-open, .\:popover-open) {
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .site-menu a {
+            display: flex;
+            align-items: center;
+            min-block-size: 44px;
+            padding-inline: 0.9rem;
+            padding-block: 0.5rem;
+            border-radius: 0.65rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .site-menu a:hover,
+        .site-menu a[aria-current="page"] {
+            background: var(--primary-soft);
+            color: var(--primary-strong);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .site-menu[popover] {
+                opacity: 0;
+                translate: 0 -0.5rem;
+                transition: opacity 0.2s ease, translate 0.2s ease, display 0.2s ease, overlay 0.2s ease;
+                transition-behavior: allow-discrete;
+            }
+
+            .site-menu:is(:popover-open, .\:popover-open) {
+                opacity: 1;
+                translate: 0 0;
+            }
+
+            @starting-style {
+                .site-menu:is(:popover-open, .\:popover-open) {
+                    opacity: 0;
+                    translate: 0 -0.5rem;
+                }
+            }
+        }
+
+        .site-header.is-wide .menu-button {
+            display: none;
+        }
+
+        .site-header.is-wide .site-menu {
+            position: static;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            inline-size: auto;
+            max-inline-size: none;
+            block-size: auto;
+            max-block-size: none;
+            overflow: visible;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            opacity: 1;
+            translate: none;
+        }
+
+        .site-header.is-wide .site-menu::backdrop {
+            display: none;
+        }
+
+        .site-header.is-wide .site-menu a {
+            padding-inline: 0.85rem;
         }
 
         /* Typography */
         h1, h2, h3, h4 {
-            line-height: 1.25;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        h2 {
-            font-size: 2.75rem;
-            text-align: center;
-            margin-bottom: 3.5rem;
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 4px;
-        }
-
-        p {
-            color: var(--text-muted);
-        }
-
-        /* Navbar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.25rem 5%;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        .logo {
-            font-size: 1.5rem;
+            line-height: 1.2;
             font-weight: 800;
-            color: var(--primary-hover);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        
-        .logo-icon {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 6px rgba(14, 165, 233, 0.3);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
             color: var(--text-main);
-            font-weight: 600;
-            transition: color 0.3s;
-            font-size: 1rem;
+            letter-spacing: -0.025em;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
+        .section-header {
+            text-align: center;
+            max-inline-size: 42rem;
+            margin-inline: auto;
+            margin-block-end: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary-strong);
+            margin-block-end: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3vw + 0.75rem, 2.65rem);
+            margin-block-end: 1rem;
+        }
+
+        .section-header p {
+            font-size: clamp(1rem, 1vw + 0.75rem, 1.125rem);
+            color: var(--text-muted);
         }
 
         /* Hero Section */
         .hero {
-            padding: 11rem 5% 8rem;
+            padding-block: clamp(7.5rem, 12vw, 10.5rem) clamp(4rem, 8vw, 6.5rem);
+            background: radial-gradient(circle at top right, #e0f2fe 0%, #f0fdf4 45%, #f8fafc 100%);
+            position: relative;
+            overflow: clip;
+        }
+
+        .hero-inner {
             text-align: center;
-            background: radial-gradient(circle at top right, #e0f2fe 0%, #f0fdf4 100%);
-            position: relative;
-            overflow: hidden;
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 150%;
-            height: 150%;
-            top: -25%;
-            left: -25%;
-            background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, rgba(255,255,255,0) 60%);
-            animation: float 15s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-30px) rotate(2deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-        
         .badge {
-            display: inline-block;
-            background: #e0f2fe;
-            color: var(--primary-hover);
-            padding: 0.5rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-soft);
+            color: var(--primary-strong);
+            padding-inline: 1rem;
+            padding-block: 0.45rem;
             border-radius: 999px;
             font-size: 0.875rem;
             font-weight: 700;
-            margin-bottom: 1.5rem;
+            margin-block-end: 1.5rem;
             border: 1px solid #bae6fd;
         }
 
         .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            background: -webkit-linear-gradient(45deg, #0f172a, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.03em;
+            font-size: clamp(2.125rem, 4.5vw + 1rem, 3.75rem);
+            max-inline-size: 54rem;
+            margin-inline: auto;
+            margin-block-end: 1.25rem;
+            color: var(--text-main);
         }
 
-        .hero p {
-            font-size: 1.25rem;
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            color: #475569;
+        .hero-lead {
+            font-size: clamp(1.05rem, 1.2vw + 0.75rem, 1.25rem);
+            max-inline-size: 44rem;
+            margin-inline: auto;
+            margin-block-end: 2.25rem;
+            color: var(--text-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.875rem;
         }
 
         .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-block-size: 48px;
+            padding-inline: 1.75rem;
+            padding-block: 0.75rem;
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             text-decoration: none;
             border-radius: 999px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+            font-weight: 700;
+            font-size: 1rem;
             border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 10px 18px -4px rgba(2, 132, 199, 0.3);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .btn:hover {
-            background: var(--primary-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.4);
+            background: var(--primary-strong);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 24px -6px rgba(2, 132, 199, 0.38);
         }
 
         .btn-outline {
-            background: rgba(255, 255, 255, 0.8);
-            color: var(--primary-hover);
-            border: 2px solid var(--primary-hover);
-            box-shadow: none;
-            margin-left: 1rem;
+            background: var(--surface);
+            color: var(--primary-strong);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
         }
 
         .btn-outline:hover {
-            background: var(--primary-hover);
-            color: white;
-            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+            background: var(--primary-strong);
+            border-color: var(--primary-strong);
+            color: #ffffff;
         }
 
         .hero-image-wrapper {
-            margin-top: 6rem;
-            position: relative;
-            z-index: 1;
-            padding: 1rem;
-            background: white;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            margin-block-start: clamp(3rem, 6vw, 4.5rem);
+            padding: clamp(0.5rem, 1.5vw, 1rem);
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
             border: 1px solid var(--border-color);
-            display: inline-block;
-            max-width: 95%;
         }
 
         .hero-image {
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-            display: block;
+            inline-size: 100%;
+            block-size: auto;
+            border-radius: 0.875rem;
             border: 1px solid #f1f5f9;
         }
 
-        /* Section Layout */
-        section {
-            padding: 8rem 5%;
+        /* Sections */
+        .section {
+            padding-block: clamp(4rem, 8vw, 6.5rem);
         }
 
-        /* Features */
+        .section-surface {
+            background: var(--surface);
+            border-block: 1px solid var(--border-color);
+        }
+
+        /* Features Grid */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-            margin-top: 5rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.75rem;
         }
 
         .feature-card {
-            background: var(--card-bg);
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            background: var(--surface);
+            padding: clamp(1.5rem, 3vw, 2.25rem);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-color);
-            transition: all 0.4s ease;
-            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            border-color: #bae6fd;
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #7dd3fc;
         }
 
         .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
-            width: 72px;
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 18px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            inline-size: 3.5rem;
+            block-size: 3.5rem;
+            border-radius: 0.875rem;
+            background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+            color: var(--primary-strong);
+            display: grid;
+            place-items: center;
+            margin-block-end: 1.25rem;
+        }
+
+        .feature-icon svg {
+            inline-size: 1.75rem;
+            block-size: 1.75rem;
         }
 
         .feature-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            color: #0f172a;
+            font-size: 1.25rem;
+            margin-block-end: 0.875rem;
         }
 
-        .feature-card ul {
+        .feature-list {
             list-style: none;
-            margin-top: 1.5rem;
+            display: grid;
+            gap: 0.65rem;
         }
 
-        .feature-card ul li {
-            margin-bottom: 0.75rem;
+        .feature-list li {
             display: flex;
             align-items: flex-start;
+            gap: 0.625rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.9375rem;
         }
 
-        .feature-card ul li::before {
-            content: '✓';
-            color: white;
-            background: var(--secondary);
-            margin-right: 0.75rem;
-            font-weight: bold;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
+        .feature-list svg {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
             flex-shrink: 0;
-            margin-top: 4px;
+            margin-block-start: 0.2rem;
+            color: var(--secondary);
         }
 
         /* Gallery */
         .gallery-nav {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
+            gap: 0.75rem;
+            margin-block-end: 2.5rem;
             flex-wrap: wrap;
         }
-        
+
         .gallery-btn {
-            padding: 0.75rem 1.5rem;
-            background: white;
+            min-block-size: 44px;
+            padding-inline: 1.35rem;
+            padding-block: 0.625rem;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
             border-radius: 999px;
             cursor: pointer;
+            font-family: inherit;
             font-weight: 600;
+            font-size: 0.9375rem;
             color: var(--text-muted);
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
-        
-        .gallery-btn.active, .gallery-btn:hover {
+
+        .gallery-btn[aria-pressed="true"],
+        .gallery-btn:hover {
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             border-color: var(--primary);
         }
 
         .gallery-container {
-            column-count: 3;
+            columns: 3 280px;
             column-gap: 1.5rem;
         }
-        @media (max-width: 1024px) { .gallery-container { column-count: 2; } }
-        @media (max-width: 640px) { .gallery-container { column-count: 1; } }
+
+        @supports (grid-template-rows: masonry) {
+            .gallery-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+                grid-template-rows: masonry;
+                gap: 1.5rem;
+                columns: unset;
+            }
+        }
 
         .gallery-item {
+            display: block;
+            inline-size: 100%;
             break-inside: avoid;
-            margin-bottom: 1.5rem;
-            border-radius: 16px;
+            margin-block-end: 1.5rem;
+            border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
             position: relative;
-            background: white;
+            background: var(--surface);
             padding: 0.5rem;
             border: 1px solid var(--border-color);
-            transition: all 0.4s ease;
+            text-align: start;
+            font-family: inherit;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
-        
+
         .gallery-item.hidden {
             display: none;
         }
 
         .gallery-item img {
-            width: 100%;
-            display: block;
-            border-radius: 12px;
-            transition: transform 0.5s ease;
+            inline-size: 100%;
+            block-size: auto;
+            border-radius: 0.75rem;
+            transition: transform 0.35s ease;
         }
 
         .gallery-item:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--primary);
-            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.2);
+            box-shadow: var(--shadow-md);
         }
-        
+
         .gallery-item:hover img {
-            transform: scale(1.03);
+            transform: scale(1.02);
         }
-        
-        .gallery-item::after {
-            content: '🔍 Perbesar';
-            position: absolute;
-            top: 0.5rem; left: 0.5rem; right: 0.5rem; bottom: 0.5rem;
-            background: rgba(15, 23, 42, 0.6);
-            color: white;
+
+        .gallery-caption {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.25rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 12px;
-            backdrop-filter: blur(3px);
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.625rem 0.5rem 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
-        .gallery-item:hover::after {
-            opacity: 1;
+        .gallery-caption svg {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+            color: var(--primary-strong);
+            flex-shrink: 0;
         }
 
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        /* Native Lightbox Dialog */
+        dialog.lightbox {
+            margin: auto;
+            padding: 1rem;
+            max-inline-size: min(94dvw, 72rem);
+            max-block-size: 92dvh;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 1.25rem;
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
         }
 
-        .lightbox.active {
+        dialog.lightbox:modal {
+            overscroll-behavior: contain;
+        }
+
+        dialog.lightbox::backdrop {
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox-header {
             display: flex;
-            opacity: 1;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-block-end: 0.75rem;
         }
 
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
-            border-radius: 12px;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-        }
-        
-        .lightbox.active img {
-            transform: scale(1);
+        .lightbox-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e2e8f0;
         }
 
         .lightbox-close {
-            position: absolute;
-            top: 2rem;
-            right: 3rem;
-            color: white;
-            font-size: 3rem;
+            inline-size: 44px;
+            block-size: 44px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
             cursor: pointer;
-            line-height: 1;
-            transition: color 0.3s;
+            transition: background-color 0.2s ease;
         }
 
         .lightbox-close:hover {
-            color: #ef4444;
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .lightbox-close svg {
+            inline-size: 1.25rem;
+            block-size: 1.25rem;
+        }
+
+        .lightbox-figure img {
+            max-inline-size: 100%;
+            max-block-size: calc(84dvh - 4rem);
+            margin-inline: auto;
+            border-radius: 0.75rem;
+            object-fit: contain;
         }
 
         /* Tech Stack */
         .tech-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.25rem;
+            gap: 1rem;
             justify-content: center;
-            margin-top: 3rem;
         }
 
         .tech-tag {
-            background: white;
+            background: var(--surface);
             color: var(--text-main);
-            padding: 0.85rem 1.75rem;
+            padding-inline: 1.5rem;
+            padding-block: 0.85rem;
             border-radius: 999px;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            display: flex;
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.625rem;
         }
 
-        .tech-tag:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.15);
+        .tech-dot {
+            inline-size: 0.625rem;
+            block-size: 0.625rem;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
 
         /* Pricing */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-            margin-top: 5rem;
-            align-items: center;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 2rem;
+            align-items: stretch;
         }
 
         .pricing-card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 3.5rem 2.5rem;
-            text-align: left;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: clamp(2rem, 4vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem);
             border: 1px solid var(--border-color);
             position: relative;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        
+
         .pricing-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
         }
 
         .pricing-card.popular {
             border: 2px solid var(--primary);
-            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.15);
-            transform: scale(1.05);
+            box-shadow: 0 20px 30px -10px rgba(2, 132, 199, 0.16);
             background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
         }
-        
-        .pricing-card.popular:hover {
-            transform: scale(1.05) translateY(-5px);
-        }
-        
+
         .pricing-card.enterprise {
-            background: #0f172a;
-            color: white;
+            background: var(--surface-dark);
+            color: #ffffff;
             border-color: #1e293b;
         }
 
         .pricing-badge {
             position: absolute;
-            top: -16px;
-            left: 50%;
+            inset-block-start: -0.9rem;
+            inset-inline-start: 50%;
             transform: translateX(-50%);
-            background: var(--primary);
-            color: white;
-            padding: 6px 24px;
+            background: var(--primary-strong);
+            color: #ffffff;
+            padding-inline: 1.25rem;
+            padding-block: 0.35rem;
             border-radius: 999px;
-            font-size: 0.9rem;
+            font-size: 0.8125rem;
             font-weight: 700;
-            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
             white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
         }
 
         .pricing-title {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--text-muted);
-            margin-bottom: 0.5rem;
         }
-        
-        .popular .pricing-title { color: var(--primary-hover); }
-        .enterprise .pricing-title { color: #94a3b8; }
+
+        .popular .pricing-title {
+            color: var(--primary-strong);
+        }
+
+        .enterprise .pricing-title {
+            color: #cbd5e1;
+        }
 
         .price {
-            font-size: 3.2rem;
+            font-size: clamp(2.25rem, 3vw + 1rem, 2.85rem);
             font-weight: 800;
             color: var(--text-main);
-            margin: 1rem 0 0.5rem;
-            letter-spacing: -0.05em;
+            margin-block: 0.75rem 0.35rem;
+            letter-spacing: -0.04em;
         }
-        
-        .enterprise .price { color: white; }
-        
+
+        .enterprise .price {
+            color: #ffffff;
+        }
+
         .price-desc {
-            font-size: 0.95rem;
+            font-size: 0.9375rem;
             color: var(--text-muted);
-            margin-bottom: 2.5rem;
+            margin-block-end: 0.35rem;
         }
-        .enterprise .price-desc { color: #94a3b8; }
+
+        .enterprise .price-desc {
+            color: #cbd5e1;
+        }
 
         .pricing-features {
             list-style: none;
-            margin-bottom: 3rem;
+            margin-block: 1.75rem 2.25rem;
+            display: grid;
+            gap: 0.875rem;
         }
-        
+
         .pricing-features li {
-            margin-bottom: 1rem;
             display: flex;
             align-items: flex-start;
             gap: 0.75rem;
-            font-size: 0.95rem;
+            font-size: 0.9375rem;
             color: var(--text-main);
         }
-        .enterprise .pricing-features li { color: #cbd5e1; }
 
-        .pricing-features li span.check {
-            color: var(--secondary);
-            font-weight: bold;
+        .enterprise .pricing-features li {
+            color: #e2e8f0;
         }
-        .pricing-features li span.cross {
+
+        .pricing-features svg {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+            flex-shrink: 0;
+            margin-block-start: 0.2rem;
+        }
+
+        .icon-check {
+            color: var(--secondary);
+        }
+
+        .icon-cross {
             color: #ef4444;
-            font-weight: bold;
         }
 
         .btn-full {
-            display: block;
-            width: 100%;
-            text-align: center;
+            inline-size: 100%;
+            margin-block-start: auto;
+        }
+
+        .btn-enterprise {
+            background: #ffffff;
+            color: var(--surface-dark);
+            border-color: transparent;
+        }
+
+        .btn-enterprise:hover {
+            background: #e2e8f0;
+            color: var(--surface-dark);
         }
 
         /* Footer */
         footer {
-            background: #0f172a;
-            color: #94a3b8;
-            padding: 4rem 5% 2rem;
+            background: var(--surface-dark);
+            color: #cbd5e1;
+            padding-block: 3.5rem 2rem;
         }
 
         .footer-content {
@@ -606,439 +874,748 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 2rem;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 2rem;
-            margin-bottom: 2rem;
+            gap: 1.5rem;
+            border-block-end: 1px solid #1e293b;
+            padding-block-end: 2rem;
+            margin-block-end: 1.75rem;
         }
 
         .footer-logo {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 800;
-            color: white;
+            color: #ffffff;
             text-decoration: none;
-            display: flex;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .footer-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            min-block-size: 44px;
+            font-weight: 500;
         }
-        
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
-            .pricing-card.popular { transform: none; }
-            .pricing-card.popular:hover { transform: translateY(-5px); }
+
+        .footer-link:hover {
+            color: #7dd3fc;
+        }
+
+        .footer-link svg {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+        }
+
+        .footer-copy {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top">
 
-    <nav>
-        <a href="#" class="logo">
-            <div class="logo-icon">C</div>
-            CMS Sekolah Pro
-        </a>
-        <div class="nav-links">
-            <a href="#features">Modul Utama</a>
-            <a href="#gallery">Antarmuka</a>
-            <a href="#tech">Teknologi</a>
-            <a href="#pricing">Paket Harga</a>
-        </div>
-    </nav>
+    <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
 
-    <header class="hero">
-        <div class="hero-content">
-            <span class="badge">Platform Digitalisasi Pendidikan Terpadu</span>
-            <h1>Website Profile, Berita, dan Pengumuman Sekolah Terpusat</h1>
-            <p>Bukan sekadar website sekolah biasa, memiliki sistem dashboard admin terpusat untuk mengelola website, teknologi laravel dengan keamanan terjamin, dan customisasi yang lengkap</p>
-            <div>
-                <a href="#pricing" class="btn">Lihat Penawaran</a>
-                <a href="#features" class="btn btn-outline">Eksplorasi Fitur</a>
-                <a href="https://sekolah.novastack.my.id/" target="_blank" class="btn btn-outline">Demo</a>
-            </div>
-        </div>
-        <div class="hero-image-wrapper">
-            <img src="Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png" alt="Preview Front-End Website Sekolah" class="hero-image" loading="lazy">
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="#top" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">C</span>
+                <span>CMS Sekolah Pro</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <button
+                    class="menu-button"
+                    type="button"
+                    popovertarget="site-menu"
+                    popovertargetaction="toggle"
+                    aria-controls="site-menu"
+                >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+
+                <ul id="site-menu" class="site-menu" popover="auto">
+                    <li><a href="#features">Modul Utama</a></li>
+                    <li><a href="#gallery">Antarmuka</a></li>
+                    <li><a href="#tech">Teknologi</a></li>
+                    <li><a href="#pricing">Paket Harga</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <section id="features">
-        <h2>Modul & Fitur Unggulan</h2>
-        <p style="text-align: center; font-size: 1.15rem; max-width: 700px; margin: 0 auto;">Dibangun untuk mengakomodasi segala kebutuhan profil publik hingga sistem manajemen konten (CMS) admin yang fleksibel.</p>
-        
-        <div class="features-grid">
-           
-            <div class="feature-card">
-                <div class="feature-icon">📰</div>
-                <h3>Sistem Informasi Sekolah</h3>
-                <ul>
-                    <li>Desain Modern dan Clean.</li>
-                    <li>Customisasi lengkap.</li>
-                    <li>SEO Ready.</li>
-                </ul>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📰</div>
-                <h3>Sistem Informasi & Publikasi Berita</h3>
-                <ul>
-                    <li>Editor konten yang canggih & responsif.</li>
-                    <li>Dukungan integrasi shortcode dinamis.</li>
-                    <li>SEO Ready (Meta Description & URL Otomatis).</li>
-                </ul>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🏢</div>
-                <h3>Sarana & Ekstrakurikuler</h3>
-                <ul>
-                    <li>Pamerkan infrastruktur dan prasarana belajar.</li>
-                    <li>Katalog ekstrakurikuler & program unggulan.</li>
-                    <li>Tampilan halaman terdedikasi dengan cover banner.</li>
-                </ul>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">👨‍🏫</div>
-                <h3>Manajemen SDM & Staf</h3>
-                <ul>
-                    <li>Pendataan Kepala Sekolah, Guru & Tendik lengkap.</li>
-                    <li>Kartu staf publik eksklusif dengan efek hover.</li>
-                    <li>Informasi jabatan dan spesialisasi mata pelajaran.</li>
-                </ul>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📅</div>
-                <h3>Agenda & Pengumuman</h3>
-                <ul>
-                    <li>Broadcast pengumuman urgent (Alerts).</li>
-                    <li>Kalender akademik dan agenda kegiatan terstruktur.</li>
-                    <li>Penyampaian informasi cepat ke wali murid & siswa.</li>
-                </ul>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎓</div>
-                <h3>Penerimaan Siswa (PPDB) & Unduhan</h3>
-                <ul>
-                    <li>Buka/Tutup pendaftaran PPDB secara instan.</li>
-                    <li>Link pendaftaran dinamis kontrol penuh Admin.</li>
-                    <li>Bank Unduhan untuk formulir dan brosur resmi.</li>
-                </ul>
-            </div>
-           
-        </div>
-    </section>
+    <main id="main-content" tabindex="-1">
+        <header class="hero">
+            <div class="container hero-inner">
+                <span class="badge">Platform Digitalisasi Pendidikan Terpadu</span>
+                <h1>Website Profil, Berita, PPDB, dan Pengumuman Sekolah Terpusat</h1>
+                <p class="hero-lead">Bukan sekadar website sekolah biasa. Dilengkapi dasbor admin terpusat, Custom Pods tanpa koding, modul PPDB online, serta arsitektur Laravel 12 dengan proteksi lisensi domain.</p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn">Lihat Penawaran</a>
+                    <a href="#features" class="btn btn-outline">Eksplorasi Fitur</a>
+                    <a href="https://sekolah.novastack.my.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Lihat Demo</a>
+                </div>
 
-    <section id="gallery" style="background: white;">
-        <h2>Galeri Antarmuka Memukau</h2>
-        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.15rem;">Klik gambar untuk memperbesar tangkapan layar (Resolusi Penuh).</p>
-        
-        <div class="gallery-nav">
-            <button class="gallery-btn active" onclick="filterGallery('all', event)">Semua Tampilan</button>
-            <button class="gallery-btn" onclick="filterGallery('frontend', event)">Frontend (Publik)</button>
-            <button class="gallery-btn" onclick="filterGallery('backend', event)">Backend (Admin)</button>
-        </div>
+                <div class="hero-image-wrapper">
+                    <img src="Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png" alt="Pratinjau beranda portal publik CMS Sekolah Pro" class="hero-image" loading="eager">
+                </div>
+            </div>
+        </header>
 
-        <div class="gallery-container">
-            <!-- Frontend Images -->
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png" alt="Beranda Utama" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/iPhone-13-PRO-127.0.0.1.png')">
-                <img src="Img/frontend/iPhone-13-PRO-127.0.0.1.png" alt="Beranda Mobile" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-profil-2026-06-16-17_40_30.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-profil-2026-06-16-17_40_30.png" alt="Profil Sekolah" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-berita-2026-06-16-17_48_54.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-berita-2026-06-16-17_48_54.png" alt="Portal Berita" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-berita-berira-b-2026-06-16-17_49_08.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-berita-berira-b-2026-06-16-17_49_08.png" alt="Detail Berita" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-pengumuman-2026-06-16-17_49_25.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-pengumuman-2026-06-16-17_49_25.png" alt="Pengumuman" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-kepala-sekolah-2026-06-16-17_45_20.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-kepala-sekolah-2026-06-16-17_45_20.png" alt="Profil Kepala Sekolah" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-guru-2026-06-16-17_43_13.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-guru-2026-06-16-17_43_13.png" alt="Direktori Guru" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-tenaga-didik-2026-06-16-17_45_37.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-tenaga-didik-2026-06-16-17_45_37.png" alt="Tenaga Kependidikan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-staf-2-2026-06-16-17_47_10.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-staf-2-2026-06-16-17_47_10.png" alt="Detail Staf" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-fasilitas-2026-06-16-17_48_23.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-2026-06-16-17_48_23.png" alt="Halaman Fasilitas" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-fasilitas-ruang-kelas-2026-06-16-17_48_34.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-ruang-kelas-2026-06-16-17_48_34.png" alt="Detail Fasilitas" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-2026-06-16-17_49_38.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-2026-06-16-17_49_38.png" alt="Program Unggulan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-tata-boga-2026-06-16-17_49_44.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-tata-boga-2026-06-16-17_49_44.png" alt="Detail Program Unggulan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-unduhan-2026-06-16-17_48_45.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-unduhan-2026-06-16-17_48_45.png" alt="Bank Unduhan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-galeri-2026-06-16-17_47_29.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-galeri-2026-06-16-17_47_29.png" alt="Galeri Utama" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-galeri-111-2026-06-16-17_47_38.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-galeri-111-2026-06-16-17_47_38.png" alt="Detail Galeri" loading="lazy">
-            </div>
-            <div class="gallery-item filter-frontend" onclick="openLightbox('Img/frontend/screencapture-127-0-0-1-8000-ppdb-2026-06-16-17_50_00.png')">
-                <img src="Img/frontend/screencapture-127-0-0-1-8000-ppdb-2026-06-16-17_50_00.png" alt="PPDB" loading="lazy">
-            </div>
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Kapabilitas Sistem</span>
+                    <h2>Modul &amp; Fitur Unggulan</h2>
+                    <p>Dibangun untuk mengakomodasi kebutuhan portal publik sekolah hingga sistem manajemen konten admin yang fleksibel dan aman.</p>
+                </div>
 
-            <!-- Backend Images -->
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-dashboard-2026-06-16-17_51_15.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-dashboard-2026-06-16-17_51_15.png" alt="Dasbor Admin" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-settings-2026-06-16-17_55_34.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-2026-06-16-17_55_34.png" alt="Pengaturan Web" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png" alt="Pengaturan Tampilan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png" alt="Pengaturan Kontak" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png" alt="Pengaturan SEO" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png" alt="Pengaturan PPDB" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-posts-2026-06-16-17_51_29.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-2026-06-16-17_51_29.png" alt="Manajemen Berita" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-posts-22-edit-2026-06-16-17_51_38.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-22-edit-2026-06-16-17_51_38.png" alt="Editor Berita" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-2026-06-16-17_51_50.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-2026-06-16-17_51_50.png" alt="Manajemen Pengumuman" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-1-edit-2026-06-16-17_52_05.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-1-edit-2026-06-16-17_52_05.png" alt="Edit Pengumuman" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-events-2026-06-16-17_52_13.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-events-2026-06-16-17_52_13.png" alt="Manajemen Agenda" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-events-1-edit-2026-06-16-17_52_26.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-events-1-edit-2026-06-16-17_52_26.png" alt="Edit Agenda" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-downloads-2026-06-16-17_55_05.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-downloads-2026-06-16-17_55_05.png" alt="Manajer Unduhan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-2026-06-16-17_53_39.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-2026-06-16-17_53_39.png" alt="Manajemen Staf & Guru" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-1-edit-2026-06-16-17_53_52.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-1-edit-2026-06-16-17_53_52.png" alt="Edit Staf" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-2026-06-16-17_54_00.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-2026-06-16-17_54_00.png" alt="Manajemen Fasilitas" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-1-edit-2026-06-16-17_54_15.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-1-edit-2026-06-16-17_54_15.png" alt="Edit Fasilitas" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-2026-06-16-17_54_23.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-2026-06-16-17_54_23.png" alt="Program Unggulan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-1-edit-2026-06-16-17_54_38.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-1-edit-2026-06-16-17_54_38.png" alt="Edit Program Unggulan" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-media-2026-06-16-17_52_59.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-media-2026-06-16-17_52_59.png" alt="Media Center Terpadu" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2026-06-16-17_52_34.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2026-06-16-17_52_34.png" alt="Galeri Dokumentasi" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2-edit-2026-06-16-17_52_48.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2-edit-2026-06-16-17_52_48.png" alt="Edit Galeri" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-sliders-2026-06-16-17_53_13.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-sliders-2026-06-16-17_53_13.png" alt="Menu Slider" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-menus-1-edit-2026-06-16-17_53_28.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-menus-1-edit-2026-06-16-17_53_28.png" alt="Menu Builder" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-pods-2026-06-16-17_56_39.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-pods-2026-06-16-17_56_39.png" alt="Custom Pods" loading="lazy">
-            </div>
-            <div class="gallery-item filter-backend" onclick="openLightbox('Img/Backend/screencapture-127-0-0-1-8000-admin-users-2026-06-16-17_55_20.png')">
-                <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-users-2026-06-16-17_55_20.png" alt="Audit Log & Users" loading="lazy">
-            </div>
-        </div>
-    </section>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+                                <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>
+                            </svg>
+                        </div>
+                        <h3>Publikasi Berita &amp; SEO Terpadu</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Editor artikel Livewire dengan penjadwalan tayang otomatis.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Dukungan shortcode dinamis di dalam artikel dan halaman.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>SEO Ready dengan Open Graph, JSON-LD, sitemap.xml, dan llms.txt.</span>
+                            </li>
+                        </ul>
+                    </article>
 
-    <section id="tech">
-        <h2>Dibangun dengan Tech Stack Enterprise</h2>
-        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.15rem; max-width: 700px; margin-left: auto; margin-right: auto;">
-            CMS Sekolah Pro memanfaatkan kombinasi teknologi paling stabil dan modern untuk kecepatan maksimal serta antarmuka reaktif.
-        </p>
-        <div class="tech-tags">
-            <span class="tech-tag"><span style="color: #ef4444; font-size: 1.2rem;">L</span> Laravel 11</span>
-            <span class="tech-tag"><span style="color: #0ea5e9; font-size: 1.2rem;">~</span> Tailwind CSS</span>
-            <span class="tech-tag"><span style="color: #8bc34a; font-size: 1.2rem;">A</span> Alpine.js</span>
-            <span class="tech-tag"><span style="color: #4f46e5; font-size: 1.2rem;">⚡</span> Livewire</span>
-        </div>
-    </section>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="7" height="7" x="3" y="3" rx="1"/>
+                                <rect width="7" height="7" x="14" y="3" rx="1"/>
+                                <rect width="7" height="7" x="14" y="14" rx="1"/>
+                                <rect width="7" height="7" x="3" y="14" rx="1"/>
+                            </svg>
+                        </div>
+                        <h3>Custom Pods (No-Code Builder)</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Buat tipe modul data baru tanpa mengubah kode program.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Kolom input kustom fleksibel sesuai kebutuhan data sekolah.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Tampilkan di mana saja melalui shortcode [pod:slug].</span>
+                            </li>
+                        </ul>
+                    </article>
 
-    <section id="pricing" style="background: white;">
-        <h2>Investasi Pengadaan Sistem</h2>
-        <p style="text-align: center; font-size: 1.15rem; max-width: 700px; margin: 0 auto;">Pilih skema lisensi yang paling relevan dengan tingkat kebutuhan infrastruktur digital sekolah Anda.</p>
-        
-        <div class="pricing-grid">
-            <!-- Basic -->
-            <div class="pricing-card">
-                <h3 class="pricing-title">Paket Standard (Dasar)</h3>
-                <div class="price">Rp 3.0 Juta</div>
-                <p class="price-desc"> Sekali Bayar</p>
-                <p class="price-desc">Termasuk Biaya Hosting Pertama Kali, Biaya Langganan Seterusnya diluar paket</p>
-                
-                <ul class="pricing-features">
-                    <li><span class="check">✔️</span> Akses Penuh Seluruh Fitur Standar</li>
-                    <li><span class="check">✔️</span> Customisasi Halaman & Tata Letak Dasar</li>
-                    <li><span class="check">✔️</span> Bantuan Instalasi (Deploy)</li>
-                    <li><span class="cross">✔️</span> Buku Panduan Lengkap</li>
-                    <li><span class="cross">❌</span> Tanpa Bantuan Maintenance</li>
-                    <li><span class="cross">❌</span> Tidak Termasuk Halaman Custom Baru</li>
-                </ul>
-                <a href="mailto:ahmadnoval.muhyiddin@gmail.com" class="btn btn-outline btn-full" style="margin-left: 0;">Pilih Standard</a>
-            </div>
-            
-            <!-- Pro (Popular) -->
-            <div class="pricing-card popular">
-                <div class="pricing-badge">Rekomendasi Utama</div>
-                <h3 class="pricing-title">Paket Profesional (Pro)</h3>
-                <div class="price">Rp 3.5 Juta</div>
-                <p class="price-desc">Sumber Sekali Bayar</p>
-                <p class="price-desc">Termasuk Biaya Hosting Pertama Kali, Biaya Langganan Seterusnya diluar paket</p>
-                
-                <ul class="pricing-features">
-                    <li><span class="check">✔️</span> Semua Fitur Paket Standard</li>
-                    <li><span class="check">✔️</span> Customisasi Halaman & Tata Letak Dasar</li>
-                    <li><span class="check">✔️</span> Bantuan Instalasi (Deploy)</li>
-                    <li><span class="check">✔️</span> <strong>Request Tambah Halaman Baru sampai 15 halaman(Statis)</strong></li>
-                    <li><span class="cross">✔️</span> Buku Panduan Lengkap</li>
-                    <li><span class="cross">✔️</span> Maintenance 1 Bulan</li>
-                </ul>
-                <a href="mailto:ahmadnoval.muhyiddin@gmail.com" class="btn btn-full">Pilih Profesional</a>
-            </div>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+                                <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+                            </svg>
+                        </div>
+                        <h3>Sarana, Prestasi &amp; Program</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Katalog fasilitas sekolah beserta galeri dan deskripsi.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Direktori ekstrakurikuler dan program unggulan.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Rekap prestasi siswa dengan tampilan rapi dan informatif.</span>
+                            </li>
+                        </ul>
+                    </article>
 
-            <!-- Enterprise -->
-            <div class="pricing-card enterprise">
-                <h3 class="pricing-title">Skala Yayasan (Enterprise)</h3>
-                <div class="price">Mulai Rp 5 Juta</div>
-                <p class="price-desc">Lisensi Penuh + Code dan Cara Pengembangan + Maintenance</p>
-                <p class="price-desc">Termasuk Biaya Hosting Pertama Kali, Biaya Langganan Seterusnya diluar paket</p>
-                
-                <ul class="pricing-features">
-                    <li><span class="check">✔️</span> Semua Keuntungan Paket Pro</li>
-                    <li><span class="check">✔️</span> Pengembangan Fitur Kustom Baru (Maks 3)</li>
-                    <li><span class="check">✔️</span> Bantuan Instalasi Skala Besar</li>
-                    <li><span class="check">✔️</span> <strong>Request Tambah Halaman & Sistem Baru (5 sistem) </strong></li>
-                    <li><span class="check">✔️</span> Pelatihan Staff Operasional 1 Bulan via Zoom</li>
-                    <li><span class="cross">✔️</span> Buku Panduan Lengkap</li>
-                    <li><span class="check">✔️</span> <strong>Maintenance Sistem Hingga 8 Bulan</strong></li>
-                </ul>
-                <a href="mailto:ahmadnoval.muhyiddin@gmail.com" class="btn btn-full" style="background: white; color: #0f172a; border: none;">Hubungi untuk Enterprise</a>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3>Manajemen SDM &amp; Staf</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Pendataan Kepala Sekolah, Guru, dan Tenaga Kependidikan.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Halaman struktur organisasi dan profil detail tiap staf.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Informasi jabatan, NIP, dan spesialisasi mata pelajaran.</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </div>
+                        <h3>PPDB Online &amp; Bank Unduhan</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Formulir PPDB dinamis dengan custom fields dan unggah berkas.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Pelacakan status pendaftaran serta cetak bukti PDF otomatis.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Pusat unduhan dokumen resmi, formulir, dan brosur sekolah.</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3>RBAC, Audit Log &amp; Keamanan</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Hak akses peran Super Admin, Admin, Editor, dan Operator.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Rekam jejak aktivitas (Activity Log) otomatis untuk setiap aksi.</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Proteksi anti-scraping, header keamanan, dan lisensi domain.</span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="gallery" class="section section-surface">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Galeri Antarmuka</span>
+                    <h2>Tampilan Publik &amp; Dasbor Admin</h2>
+                    <p>Pilih gambar untuk melihat pratinjau tangkapan layar dalam resolusi penuh.</p>
+                </div>
+
+                <div class="gallery-nav" role="group" aria-label="Filter galeri antarmuka">
+                    <button type="button" class="gallery-btn" data-filter="all" aria-pressed="true">Semua Tampilan</button>
+                    <button type="button" class="gallery-btn" data-filter="frontend" aria-pressed="false">Frontend (Publik)</button>
+                    <button type="button" class="gallery-btn" data-filter="backend" aria-pressed="false">Backend (Admin)</button>
+                </div>
+
+                <div class="gallery-container">
+                    <!-- Frontend Images -->
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png" data-title="Beranda Utama">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-2026-06-16-17_40_08.png" alt="Tampilan Beranda Utama portal publik" loading="lazy">
+                        <span class="gallery-caption"><span>Beranda Utama</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/iPhone-13-PRO-127.0.0.1.png" data-title="Beranda Mobile">
+                        <img src="Img/frontend/iPhone-13-PRO-127.0.0.1.png" alt="Tampilan Beranda versi perangkat mobile" loading="lazy">
+                        <span class="gallery-caption"><span>Beranda Mobile</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-profil-2026-06-16-17_40_30.png" data-title="Profil Sekolah">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-profil-2026-06-16-17_40_30.png" alt="Halaman Profil Sekolah" loading="lazy">
+                        <span class="gallery-caption"><span>Profil Sekolah</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-berita-2026-06-16-17_48_54.png" data-title="Portal Berita">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-berita-2026-06-16-17_48_54.png" alt="Halaman daftar Portal Berita" loading="lazy">
+                        <span class="gallery-caption"><span>Portal Berita</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-berita-berira-b-2026-06-16-17_49_08.png" data-title="Detail Berita">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-berita-berira-b-2026-06-16-17_49_08.png" alt="Halaman Detail Berita" loading="lazy">
+                        <span class="gallery-caption"><span>Detail Berita</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-pengumuman-2026-06-16-17_49_25.png" data-title="Pengumuman">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-pengumuman-2026-06-16-17_49_25.png" alt="Halaman Pengumuman Sekolah" loading="lazy">
+                        <span class="gallery-caption"><span>Pengumuman</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-kepala-sekolah-2026-06-16-17_45_20.png" data-title="Profil Kepala Sekolah">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-kepala-sekolah-2026-06-16-17_45_20.png" alt="Halaman Profil Kepala Sekolah" loading="lazy">
+                        <span class="gallery-caption"><span>Profil Kepala Sekolah</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-guru-2026-06-16-17_43_13.png" data-title="Direktori Guru">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-guru-2026-06-16-17_43_13.png" alt="Halaman Direktori Guru" loading="lazy">
+                        <span class="gallery-caption"><span>Direktori Guru</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-tenaga-didik-2026-06-16-17_45_37.png" data-title="Tenaga Kependidikan">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-tenaga-didik-2026-06-16-17_45_37.png" alt="Halaman Tenaga Kependidikan" loading="lazy">
+                        <span class="gallery-caption"><span>Tenaga Kependidikan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-staf-2-2026-06-16-17_47_10.png" data-title="Detail Staf">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-staf-2-2026-06-16-17_47_10.png" alt="Halaman Detail Biodata Staf" loading="lazy">
+                        <span class="gallery-caption"><span>Detail Staf</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-2026-06-16-17_48_23.png" data-title="Halaman Fasilitas">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-2026-06-16-17_48_23.png" alt="Halaman daftar Fasilitas Sekolah" loading="lazy">
+                        <span class="gallery-caption"><span>Halaman Fasilitas</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-ruang-kelas-2026-06-16-17_48_34.png" data-title="Detail Fasilitas">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-fasilitas-ruang-kelas-2026-06-16-17_48_34.png" alt="Halaman Detail Fasilitas Ruang Kelas" loading="lazy">
+                        <span class="gallery-caption"><span>Detail Fasilitas</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-2026-06-16-17_49_38.png" data-title="Program Unggulan">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-2026-06-16-17_49_38.png" alt="Halaman Program Unggulan" loading="lazy">
+                        <span class="gallery-caption"><span>Program Unggulan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-tata-boga-2026-06-16-17_49_44.png" data-title="Detail Program Unggulan">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-program-unggulan-tata-boga-2026-06-16-17_49_44.png" alt="Halaman Detail Program Unggulan" loading="lazy">
+                        <span class="gallery-caption"><span>Detail Program Unggulan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-unduhan-2026-06-16-17_48_45.png" data-title="Bank Unduhan">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-unduhan-2026-06-16-17_48_45.png" alt="Halaman Bank Unduhan" loading="lazy">
+                        <span class="gallery-caption"><span>Bank Unduhan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-galeri-2026-06-16-17_47_29.png" data-title="Galeri Utama">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-galeri-2026-06-16-17_47_29.png" alt="Halaman Galeri Utama" loading="lazy">
+                        <span class="gallery-caption"><span>Galeri Utama</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-galeri-111-2026-06-16-17_47_38.png" data-title="Detail Galeri">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-galeri-111-2026-06-16-17_47_38.png" alt="Halaman Detail Album Galeri" loading="lazy">
+                        <span class="gallery-caption"><span>Detail Galeri</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-frontend" data-src="Img/frontend/screencapture-127-0-0-1-8000-ppdb-2026-06-16-17_50_00.png" data-title="Portal PPDB">
+                        <img src="Img/frontend/screencapture-127-0-0-1-8000-ppdb-2026-06-16-17_50_00.png" alt="Halaman Portal PPDB" loading="lazy">
+                        <span class="gallery-caption"><span>Portal PPDB</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+
+                    <!-- Backend Images -->
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-dashboard-2026-06-16-17_51_15.png" data-title="Dasbor Admin">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-dashboard-2026-06-16-17_51_15.png" alt="Tampilan Dasbor Admin" loading="lazy">
+                        <span class="gallery-caption"><span>Dasbor Admin</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-2026-06-16-17_55_34.png" data-title="Pengaturan Web">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-2026-06-16-17_55_34.png" alt="Halaman Pengaturan Web" loading="lazy">
+                        <span class="gallery-caption"><span>Pengaturan Web</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png" data-title="Pengaturan Tampilan">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-appearance-2026-06-16-17_55_58.png" alt="Halaman Pengaturan Tampilan" loading="lazy">
+                        <span class="gallery-caption"><span>Pengaturan Tampilan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png" data-title="Pengaturan Kontak">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-contact-2026-06-16-17_55_43.png" alt="Halaman Pengaturan Kontak" loading="lazy">
+                        <span class="gallery-caption"><span>Pengaturan Kontak</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png" data-title="Pengaturan SEO">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-seo-2026-06-16-17_56_11.png" alt="Halaman Pengaturan SEO" loading="lazy">
+                        <span class="gallery-caption"><span>Pengaturan SEO</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png" data-title="Pengaturan PPDB">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-settings-ppdb-2026-06-16-17_56_25.png" alt="Halaman Pengaturan PPDB" loading="lazy">
+                        <span class="gallery-caption"><span>Pengaturan PPDB</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-2026-06-16-17_51_29.png" data-title="Manajemen Berita">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-2026-06-16-17_51_29.png" alt="Halaman Manajemen Berita" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Berita</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-22-edit-2026-06-16-17_51_38.png" data-title="Editor Berita">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-posts-22-edit-2026-06-16-17_51_38.png" alt="Halaman Editor Berita" loading="lazy">
+                        <span class="gallery-caption"><span>Editor Berita</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-2026-06-16-17_51_50.png" data-title="Manajemen Pengumuman">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-announcements-2026-06-16-17_51_50.png" alt="Halaman Manajemen Pengumuman" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Pengumuman</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-events-2026-06-16-17_52_13.png" data-title="Manajemen Agenda">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-events-2026-06-16-17_52_13.png" alt="Halaman Manajemen Agenda" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Agenda</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-downloads-2026-06-16-17_55_05.png" data-title="Manajer Unduhan">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-downloads-2026-06-16-17_55_05.png" alt="Halaman Manajer Unduhan" loading="lazy">
+                        <span class="gallery-caption"><span>Manajer Unduhan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-2026-06-16-17_53_39.png" data-title="Manajemen Staf &amp; Guru">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-staffs-2026-06-16-17_53_39.png" alt="Halaman Manajemen Staf dan Guru" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Staf &amp; Guru</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-2026-06-16-17_54_00.png" data-title="Manajemen Fasilitas">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-facilities-2026-06-16-17_54_00.png" alt="Halaman Manajemen Fasilitas" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Fasilitas</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-2026-06-16-17_54_23.png" data-title="Program Unggulan Admin">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-extracurriculars-2026-06-16-17_54_23.png" alt="Halaman Manajemen Program Unggulan" loading="lazy">
+                        <span class="gallery-caption"><span>Program Unggulan</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-media-2026-06-16-17_52_59.png" data-title="Media Center Terpadu">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-media-2026-06-16-17_52_59.png" alt="Halaman Media Center Terpadu" loading="lazy">
+                        <span class="gallery-caption"><span>Media Center Terpadu</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2026-06-16-17_52_34.png" data-title="Galeri Dokumentasi">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-galleries-2026-06-16-17_52_34.png" alt="Halaman Galeri Dokumentasi" loading="lazy">
+                        <span class="gallery-caption"><span>Galeri Dokumentasi</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-sliders-2026-06-16-17_53_13.png" data-title="Menu Slider">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-sliders-2026-06-16-17_53_13.png" alt="Halaman Pengaturan Slider" loading="lazy">
+                        <span class="gallery-caption"><span>Menu Slider</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-menus-1-edit-2026-06-16-17_53_28.png" data-title="Menu Builder">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-menus-1-edit-2026-06-16-17_53_28.png" alt="Halaman Menu Builder" loading="lazy">
+                        <span class="gallery-caption"><span>Menu Builder</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-pods-2026-06-16-17_56_39.png" data-title="Custom Pods">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-pods-2026-06-16-17_56_39.png" alt="Halaman Custom Pods Builder" loading="lazy">
+                        <span class="gallery-caption"><span>Custom Pods</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                    <button type="button" class="gallery-item filter-backend" data-src="Img/Backend/screencapture-127-0-0-1-8000-admin-users-2026-06-16-17_55_20.png" data-title="Manajemen Pengguna &amp; RBAC">
+                        <img src="Img/Backend/screencapture-127-0-0-1-8000-admin-users-2026-06-16-17_55_20.png" alt="Halaman Manajemen Pengguna dan RBAC" loading="lazy">
+                        <span class="gallery-caption"><span>Manajemen Pengguna</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Fondasi Teknologi</span>
+                    <h2>Dibangun dengan Tech Stack Modern</h2>
+                    <p>CMS Sekolah Pro memanfaatkan kombinasi teknologi paling stabil dan modern untuk kecepatan maksimal serta antarmuka reaktif.</p>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag"><span class="tech-dot" style="background: #ef4444;" aria-hidden="true"></span>Laravel 12</span>
+                    <span class="tech-tag"><span class="tech-dot" style="background: #0ea5e9;" aria-hidden="true"></span>Tailwind CSS 3</span>
+                    <span class="tech-tag"><span class="tech-dot" style="background: #10b981;" aria-hidden="true"></span>Alpine.js 3</span>
+                    <span class="tech-tag"><span class="tech-dot" style="background: #4f46e5;" aria-hidden="true"></span>Livewire</span>
+                    <span class="tech-tag"><span class="tech-dot" style="background: #f59e0b;" aria-hidden="true"></span>Spatie Activitylog &amp; SEO</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="section section-surface">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Penawaran Lisensi</span>
+                    <h2>Investasi Pengadaan Sistem</h2>
+                    <p>Pilih skema lisensi yang paling relevan dengan tingkat kebutuhan infrastruktur digital sekolah Anda.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Standard -->
+                    <article class="pricing-card">
+                        <h3 class="pricing-title">Paket Standard (Dasar)</h3>
+                        <div class="price">Rp 3.0 Juta</div>
+                        <p class="price-desc">Sekali Bayar</p>
+                        <p class="price-desc">Termasuk biaya hosting awal; perpanjangan langganan hosting dan domain di luar paket.</p>
+
+                        <ul class="pricing-features">
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Akses penuh seluruh fitur standar</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Kustomisasi halaman &amp; tata letak dasar</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Bantuan instalasi (deploy) hingga online</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Buku panduan lengkap</span>
+                            </li>
+                            <li>
+                                <svg class="icon-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                <span>Tanpa bantuan maintenance</span>
+                            </li>
+                            <li>
+                                <svg class="icon-cross" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                                <span>Tidak termasuk penambahan halaman kustom baru</span>
+                            </li>
+                        </ul>
+                        <a href="mailto:ahmadnoval.muhyiddin@gmail.com?subject=Paket%20Standard%20CMS%20Sekolah%20Pro" class="btn btn-outline btn-full">Pilih Standard</a>
+                    </article>
+
+                    <!-- Pro -->
+                    <article class="pricing-card popular">
+                        <div class="pricing-badge">Rekomendasi Utama</div>
+                        <h3 class="pricing-title">Paket Profesional (Pro)</h3>
+                        <div class="price">Rp 3.5 Juta</div>
+                        <p class="price-desc">Lisensi Sekali Bayar</p>
+                        <p class="price-desc">Termasuk biaya hosting awal; perpanjangan langganan hosting dan domain di luar paket.</p>
+
+                        <ul class="pricing-features">
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Semua fitur Paket Standard</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Kustomisasi halaman &amp; tata letak dasar</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Bantuan instalasi (deploy) hingga online</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span><strong>Request tambah halaman baru hingga 15 halaman (statis)</strong></span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Buku panduan lengkap</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Maintenance 1 bulan</span>
+                            </li>
+                        </ul>
+                        <a href="mailto:ahmadnoval.muhyiddin@gmail.com?subject=Paket%20Profesional%20CMS%20Sekolah%20Pro" class="btn btn-full">Pilih Profesional</a>
+                    </article>
+
+                    <!-- Enterprise -->
+                    <article class="pricing-card enterprise">
+                        <h3 class="pricing-title">Skala Yayasan (Enterprise)</h3>
+                        <div class="price">Mulai Rp 5 Juta</div>
+                        <p class="price-desc">Lisensi Penuh + Source Code &amp; Maintenance</p>
+                        <p class="price-desc">Termasuk biaya hosting awal; perpanjangan langganan hosting dan domain di luar paket.</p>
+
+                        <ul class="pricing-features">
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Semua keuntungan Paket Pro</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Pengembangan fitur kustom baru (maksimal 3 fitur)</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Bantuan instalasi skala besar</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span><strong>Request tambah halaman &amp; sistem baru (5 sistem)</strong></span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Pelatihan staf operasional 1 bulan via Zoom</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Buku panduan lengkap</span>
+                            </li>
+                            <li>
+                                <svg class="icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span><strong>Maintenance sistem hingga 8 bulan</strong></span>
+                            </li>
+                        </ul>
+                        <a href="mailto:ahmadnoval.muhyiddin@gmail.com?subject=Paket%20Enterprise%20CMS%20Sekolah%20Pro" class="btn btn-full btn-enterprise">Hubungi untuk Enterprise</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="footer-content">
-            <a href="#" class="footer-logo">
-                <div class="logo-icon" style="width: 30px; height: 30px; font-size: 1rem;">C</div>
-                CMS Sekolah Pro
-            </a>
-            <div style="display: flex; gap: 2rem;">
-                <a href="mailto:ahmadnoval.muhyiddin@gmail.com" style="color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
-                    ✉️ ahmadnoval.muhyiddin@gmail.com
+        <div class="container">
+            <div class="footer-content">
+                <a href="#top" class="footer-logo">
+                    <span class="logo-mark" aria-hidden="true">C</span>
+                    <span>CMS Sekolah Pro</span>
+                </a>
+                <a href="mailto:ahmadnoval.muhyiddin@gmail.com" class="footer-link">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span>ahmadnoval.muhyiddin@gmail.com</span>
                 </a>
             </div>
+            <p class="footer-copy">&copy; 2026 CMS Sekolah Pro. Hak Cipta Dilindungi.</p>
         </div>
-        <p style="text-align: center;">&copy; 2026 CMS Sekolah Pro. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close" title="Tutup">&times;</span>
-        <img id="lightbox-img" src="" alt="Preview">
-    </div>
+    <!-- Native Modal Lightbox -->
+    <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+        <div class="lightbox-header">
+            <h1 id="lightbox-title" class="lightbox-title">Pratinjau Tangkapan Layar</h1>
+            <form method="dialog">
+                <button type="submit" class="lightbox-close" aria-label="Tutup pratinjau" autofocus>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        <figure class="lightbox-figure">
+            <img id="lightbox-img" src="" alt="">
+        </figure>
+    </dialog>
 
     <script>
-        function openLightbox(imgSrc) {
+        // Conditional popover polyfill for older browsers
+        if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+            import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+        }
+
+        // Intrinsic responsive navbar measurement (no hardcoded breakpoints)
+        (function initResponsiveNavbar() {
+            const header = document.getElementById('site-header');
+            const inner = header.querySelector('.header-inner');
+            const menu = document.getElementById('site-menu');
+            let lastHeaderWidth = 0;
+
+            function syncNavbarLayout() {
+                const wasWide = header.classList.contains('is-wide');
+                const currentWidth = header.clientWidth;
+
+                if (!wasWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) {
+                    return;
+                }
+                lastHeaderWidth = currentWidth;
+
+                const wasOpen = !wasWide && menu.matches(':is(:popover-open, .\\:popover-open)');
+                header.classList.add('is-measuring');
+                header.classList.add('is-wide');
+                menu.removeAttribute('popover');
+
+                const fitsInline = inner.scrollWidth <= inner.clientWidth;
+
+                if (fitsInline) {
+                    header.classList.add('is-wide');
+                    menu.removeAttribute('popover');
+                } else {
+                    header.classList.remove('is-wide');
+                    menu.setAttribute('popover', 'auto');
+                    if (wasOpen && typeof menu.showPopover === 'function') {
+                        menu.showPopover();
+                    }
+                }
+
+                requestAnimationFrame(() => {
+                    header.classList.remove('is-measuring');
+                });
+            }
+
+            const ro = new ResizeObserver(syncNavbarLayout);
+            ro.observe(header);
+            ro.observe(menu);
+
+            // Close mobile popover when a nav link is clicked
+            menu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (!header.classList.contains('is-wide') && typeof menu.hidePopover === 'function') {
+                        try {
+                            menu.hidePopover();
+                        } catch (_) {}
+                    }
+                });
+            });
+
+            syncNavbarLayout();
+        })();
+
+        // Native <dialog> Lightbox
+        (function initLightbox() {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imgSrc;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+            const lightboxTitle = document.getElementById('lightbox-title');
 
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
-            setTimeout(() => {
-                const lightboxImg = document.getElementById('lightbox-img');
-                if(!lightbox.classList.contains('active')) {
-                    lightboxImg.src = "";
-                }
-            }, 300);
-        }
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape") {
-                closeLightbox();
-            }
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if(target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 90,
-                        behavior: 'smooth'
-                    });
-                }
+            document.querySelectorAll('.gallery-item').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const src = item.dataset.src;
+                    const title = item.dataset.title || 'Pratinjau Tangkapan Layar';
+                    if (!src) return;
+                    lightboxImg.src = src;
+                    lightboxImg.alt = title;
+                    lightboxTitle.textContent = title;
+                    lightbox.showModal();
+                });
             });
-        });
 
-        // Gallery Filter Logic
-        function filterGallery(category, event) {
-            // Update active button
-            document.querySelectorAll('.gallery-btn').forEach(btn => btn.classList.remove('active'));
-            if(event) {
-                event.target.classList.add('active');
+            lightbox.addEventListener('close', () => {
+                lightbox.returnValue = '';
+                lightboxImg.src = '';
+                lightboxImg.alt = '';
+            });
+
+            // Light-dismiss fallback for browsers without closedby="any" (e.g. Safari)
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                const isOutside = (e, dialog) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                let pressedOutside = false;
+                lightbox.addEventListener('pointerdown', (e) => {
+                    pressedOutside = isOutside(e, lightbox);
+                });
+                lightbox.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && isOutside(e, lightbox)) {
+                        lightbox.close();
+                    }
+                    pressedOutside = false;
+                });
             }
+        })();
 
-            // Filter items
+        // Accessible Gallery Filter
+        (function initGalleryFilter() {
+            const buttons = document.querySelectorAll('.gallery-btn');
             const items = document.querySelectorAll('.gallery-item');
-            items.forEach(item => {
-                if (category === 'all') {
-                    item.classList.remove('hidden');
-                } else if (category === 'frontend') {
-                    if (item.classList.contains('filter-frontend')) {
-                        item.classList.remove('hidden');
-                    } else {
-                        item.classList.add('hidden');
-                    }
-                } else if (category === 'backend') {
-                    if (item.classList.contains('filter-backend')) {
-                        item.classList.remove('hidden');
-                    } else {
-                        item.classList.add('hidden');
-                    }
-                }
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.filter;
+                    buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+
+                    items.forEach((item) => {
+                        const show = category === 'all' || item.classList.contains('filter-' + category);
+                        item.classList.toggle('hidden', !show);
+                    });
+                });
             });
-        }
+        })();
     </script>
 </body>
 </html>
